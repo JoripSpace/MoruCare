@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "slug": "moru-care",
+  "name": "모루케어",
+  "version": "1.0.0",
+  "description": "주방부터 욕실까지, 필요한 공간만 골라 맡기는 방문 청소 서비스입니다.",
+  "category": "business",
+  "source_root": ".",
+  "default_ref": "main",
+  "manifest_path": "joripspace-template.json"
+}
