@@ -125,8 +125,8 @@ article img{width:100%;aspect-ratio:1.5;height:auto;object-fit:cover;border-radi
 #prepare article h3,#prepare article p{grid-column:2}
 
 /* faq accordion */
-#faq{border-top:1px solid var(--line);padding-inline:max(5vw,(100vw - 1040px)/2)}
-#faq .head{text-align:left;margin-left:0}
+#questions{border-top:1px solid var(--line);padding-inline:max(5vw,(100vw - 1040px)/2)}
+#questions .head{text-align:left;margin-left:0}
 .qa{border-bottom:1px solid var(--line)}
 .qa details{border-top:1px solid var(--line)}
 .qa summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-size:clamp(18px,1.6vw,21px);font-weight:800;letter-spacing:-.03em;cursor:pointer;list-style:none}
@@ -226,7 +226,7 @@ h2{font-size:clamp(32px,9vw,40px)}
 #prepare{grid-template-columns:1fr;gap:8px;padding:72px 5vw}
 #prepare article{grid-template-columns:44px 1fr;padding:22px 0}
 #prepare article small{font-size:24px}
-#faq{padding:72px 5vw}
+#questions{padding:72px 5vw}
 .qa details p{padding-right:0}
 #quote{padding:0 5vw 72px}
 .band{flex-direction:column;align-items:stretch;gap:28px;border-radius:22px;padding:32px 24px}

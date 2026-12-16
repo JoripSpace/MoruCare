@@ -101,7 +101,7 @@ for(const list of document.querySelectorAll('[data-board]')){
   }
   if(key==='pricing'){renderPricing(list,items);return}
   items.forEach((item,index)=>{
-   if(key==='faq'){list.append(faqItem(item));return}
+   if(key==='questions'){list.append(faqItem(item));return}
    const box=node('article','')
    const image=picture(item,photos[index])
    if(key==='service'){list.append(serviceBlock(box,item,image));return}
