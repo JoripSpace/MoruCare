@@ -11,7 +11,7 @@ button:disabled{cursor:default;opacity:.5}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,article button{font-weight:800;letter-spacing:-.045em;line-height:1.2;text-wrap:balance}
 small{display:block;font-size:14px;font-weight:700;letter-spacing:.02em}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 
 /* top notice */
 
@@ -51,17 +51,24 @@ article h3,article button{display:block;text-align:left;font-size:clamp(24px,2.2
 article button:hover{text-decoration:underline;text-underline-offset:5px}
 article p{color:var(--grey)}
 .dark article p{color:var(--grey-dark)}
-article img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;margin-bottom:20px}
+article img{width:100%;aspect-ratio:1.5;height:auto;object-fit:cover;border-radius:16px;margin-bottom:20px}
 
 /* black sheet sliding over hero */
 .sheet{position:relative;z-index:1;margin-top:-40px;border-radius:40px 40px 0 0}
-/* dark grey rounded cards: small label on top, large service name below */
+/* service blocks: left copy with blue label, right dark rounded panel holding the photo, alternating */
 #service{text-align:center}
-#service .grid{gap:16px;max-width:1040px;margin:0 auto;text-align:left}
-#service article{background:var(--panel);border-radius:20px;padding:28px 28px 32px;min-height:280px;display:flex;flex-direction:column}
-#service article small{color:#9a9a9a;margin-bottom:auto;padding-bottom:40px}
-#service article h3{font-size:clamp(34px,3.4vw,48px);margin-bottom:14px}
-#service article p{color:#b5b5b5}
+#service .blocks{display:grid;gap:clamp(72px,9vw,140px);max-width:1120px;margin:0 auto;text-align:left}
+#service article{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,96px);align-items:center}
+#service article:nth-child(even){grid-template-columns:6fr 5fr}
+#service article:nth-child(even) .copy{order:2}
+.copy small{color:var(--blue-dark-bg);font-size:15px;margin-bottom:16px}
+.copy h3{font-size:clamp(36px,4vw,56px);margin-bottom:18px}
+#service .copy p{color:var(--grey-dark);font-size:18px}
+.checks{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line-dark)}
+.checks li{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-dark);font-size:16px;color:#e8e8e8}
+.checks li::before{content:"✓";flex:none;font-weight:800;color:var(--blue-panel)}
+.panel{background:var(--panel);border-radius:28px;padding:clamp(16px,2.4vw,32px)}
+.panel img,#service .panel img{width:100%;aspect-ratio:1.5;height:auto;object-fit:cover;border-radius:18px;margin:0}
 .more{display:inline-flex;align-items:center;min-height:48px;margin-top:40px;padding:12px 26px;border:1.5px solid #fff;border-radius:999px;font-size:16px;font-weight:800}
 .more:hover{background:#fff;color:var(--black)}
 #metrics{padding-top:0}
@@ -94,6 +101,50 @@ article img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;marg
 .soft article button{font-size:clamp(22px,2vw,26px)}
 .soft article img{margin:0 0 6px;border-radius:12px}
 
+/* pricing: white rounded panels on the light grey sheet, rows of item and price */
+#pricing .price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price .group{background:#fff;border-radius:20px;padding:28px clamp(22px,3vw,36px) 12px}
+.price h3{font-size:clamp(22px,2vw,26px);margin-bottom:12px}
+.price dl{margin:0}
+.price dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.price dt{font-weight:800;font-size:17px}
+.price dt span{display:block;margin-top:4px;font-weight:500;font-size:15px;color:var(--grey)}
+.price dd{margin:0;flex:none;font-weight:800;font-size:18px;color:var(--blue);white-space:nowrap}
+
+/* before visit: copy and photo panel on the left, numbered rows on the right */
+#prepare{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,96px);align-items:start;padding-inline:max(5vw,(100vw - 1040px)/2)}
+#prepare .head{text-align:left;margin:0 0 32px}
+#prepare .panel{background:#f5f5f5;border-radius:24px}
+#prepare .grid{display:block;border-bottom:1px solid var(--line)}
+#prepare article{display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:6px;padding:28px 0;border-top:1px solid var(--line)}
+#prepare article small{grid-row:1/span 2;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--blue)}
+#prepare h3{font-size:clamp(22px,2vw,26px)}
+#prepare article h3,#prepare article p{grid-column:2}
+
+/* faq accordion */
+#questions{border-top:1px solid var(--line);padding-inline:max(5vw,(100vw - 1040px)/2)}
+#questions .head{text-align:left;margin-left:0}
+.qa{border-bottom:1px solid var(--line)}
+.qa details{border-top:1px solid var(--line)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-size:clamp(18px,1.6vw,21px);font-weight:800;letter-spacing:-.03em;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;font-size:28px;font-weight:500;line-height:1;color:var(--blue)}
+.qa details[open] summary::after{content:"−"}
+.qa details p{padding:0 48px 28px 0;color:var(--grey)}
+
+/* estimate band above the inquiry form */
+#quote{background:#f5f5f5;padding:0 max(5vw,(100vw - 1040px)/2) clamp(88px,10vw,150px)}
+.band{display:flex;align-items:center;justify-content:space-between;gap:40px;background:var(--blue);color:#fff;border-radius:28px;padding:clamp(36px,5vw,64px)}
+.band small{font-size:15px;letter-spacing:.06em;margin-bottom:14px}
+.band h2{font-size:clamp(30px,3.4vw,46px)}
+.band p{margin-top:16px;font-size:17px}
+.band :focus-visible{outline-color:#fff}
+.actions{display:flex;flex-direction:column;gap:12px;flex:none}
+.band .cta{background:#fff;color:var(--blue);border-color:#fff}
+.band .cta:hover{background:#e8efff;border-color:#e8efff}
+.line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border:1.5px solid #fff;border-radius:999px;font-weight:800;font-size:16px}
+.line:hover{background:#fff;color:var(--blue)}
+
 /* clean lists */
 #reviews{border-top:1px solid var(--line)}
 .list .grid{display:block;max-width:1000px;margin:0 auto;border-bottom:1px solid var(--line)}
@@ -106,7 +157,7 @@ article img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;marg
 .list article img{grid-column:3;grid-row:1/span 2;width:180px;margin:0;border-radius:12px}
 
 /* inquiry */
-#apply{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:start;border-top:1px solid var(--line)}
+#apply{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:start}
 #apply h2{margin-bottom:20px}
 #formNotice{color:var(--grey);font-size:18px}
 #apply>div .cta{margin-top:32px;background:transparent;color:var(--ink);border-color:var(--ink)}
@@ -140,7 +191,7 @@ dialog img{width:100%;border-radius:16px;margin-bottom:20px}
 
 @media(max-width:980px){
 header{gap:24px}nav{gap:22px}
-#service article{padding:24px 22px 28px;min-height:240px}
+#pricing .price{grid-template-columns:1fr}
 .list article{grid-template-columns:150px 1fr auto}
 }
 
@@ -162,9 +213,21 @@ h2{font-size:clamp(32px,9vw,40px)}
 .head{margin-bottom:40px}
 .head p{font-size:16px}
 .grid{grid-template-columns:1fr}
-#service .grid{gap:12px}
-#service article{min-height:0;padding:24px}
-#service article small{padding-bottom:24px}
+#service article,#service article:nth-child(even){grid-template-columns:1fr;gap:28px}
+#service article:nth-child(even) .copy{order:0}
+#service .copy p{font-size:16px}
+.panel{border-radius:22px;padding:12px}
+.panel img,#service .panel img{border-radius:14px}
+.price .group{padding:22px 20px 6px}
+.price dl>div{flex-direction:column;gap:6px}
+#prepare{grid-template-columns:1fr;gap:8px;padding:72px 5vw}
+#prepare article{grid-template-columns:44px 1fr;padding:22px 0}
+#prepare article small{font-size:24px}
+#questions{padding:72px 5vw}
+.qa details p{padding-right:0}
+#quote{padding:0 5vw 72px}
+.band{flex-direction:column;align-items:stretch;gap:28px;border-radius:22px;padding:32px 24px}
+.band p{font-size:16px}
 .more{margin-top:32px}
 #metrics .grid{gap:0}
 #metrics article{padding-bottom:24px}

@@ -20,6 +20,61 @@ async function load(key){
  if(!res.ok)throw Error(key)
  return (await res.json()).data
 }
+const media=k=>'/media/'+k.split('/').map(encodeURIComponent).join('/')
+function picture(item,fallback){
+ if(!item.imageKey)return fallback||null
+ const image=node('img','')
+ image.src=media(item.imageKey)
+ image.alt=item.imageAlt||item.title
+ image.loading='lazy'
+ return image
+}
+const lines=text=>String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+function serviceBlock(box,item,image){
+ const copy=node('div','','copy')
+ copy.append(node('small',item.category),node('h3',item.title),node('p',item.excerpt))
+ const checks=lines(item.fields&&item.fields.checklist)
+ if(checks.length){
+  const ul=node('ul','','checks')
+  ul.setAttribute('aria-label',item.title+' 포함 작업')
+  for(const text of checks)ul.append(node('li',text))
+  copy.append(ul)
+ }
+ box.append(copy)
+ if(image){
+  const panel=node('div','','panel')
+  panel.append(image)
+  box.append(panel)
+ }
+ return box
+}
+function faqItem(item){
+ const box=node('details','')
+ box.append(node('summary',item.title),node('p',item.excerpt))
+ return box
+}
+function renderPricing(list,items){
+ const groups=new Map()
+ for(const item of items){
+  const name=item.category||'요금'
+  if(!groups.has(name))groups.set(name,[])
+  groups.get(name).push(item)
+ }
+ for(const [name,rows] of groups){
+  const group=node('div','','group')
+  group.append(node('h3',name))
+  const dl=node('dl','')
+  for(const item of rows){
+   const row=node('div','')
+   const term=node('dt',item.title)
+   if(item.excerpt)term.append(node('span',item.excerpt))
+   row.append(term,node('dd',(item.fields&&item.fields.price)||'상담 후 안내'))
+   dl.append(row)
+  }
+  group.append(dl)
+  list.append(group)
+ }
+}
 function unavailable(target){$(target).textContent='지금은 정보를 불러올 수 없습니다. 잠시 후 다시 확인해 주세요.'}
 for(const list of document.querySelectorAll('[data-board]')){
  const key=list.dataset.board
@@ -33,7 +88,7 @@ for(const list of document.querySelectorAll('[data-board]')){
   if(key==='stories'&&items.length){
    $('h1').textContent=items[0].title
    $('.hero p').textContent=items[0].excerpt
-   if(items[0].imageKey)$('.hero img').src='/media/'+items[0].imageKey.split('/').map(encodeURIComponent).join('/')
+   if(items[0].imageKey)$('.hero img').src=media(items[0].imageKey)
    for(const tag of new Set(['전체',...items.map(x=>x.category).filter(Boolean)])){
     const b=node('button',tag)
     b.setAttribute('aria-pressed',tag==='전체')
@@ -44,14 +99,13 @@ for(const list of document.querySelectorAll('[data-board]')){
     $('#filter').append(b)
    }
   }
+  if(key==='pricing'){renderPricing(list,items);return}
   items.forEach((item,index)=>{
+   if(key==='questions'){list.append(faqItem(item));return}
    const box=node('article','')
-   if(item.imageKey){
-    const image=node('img','')
-    image.src='/media/'+item.imageKey.split('/').map(encodeURIComponent).join('/')
-    image.alt=item.imageAlt||item.title
-    box.append(image)
-   }else if(photos[index])box.append(photos[index])
+   const image=picture(item,photos[index])
+   if(key==='service'){list.append(serviceBlock(box,item,image));return}
+   if(image)box.append(image)
    box.append(node('small',item.category))
 
    if(['stories','popular','work','news','notice','log','archive','press'].includes(key)){
