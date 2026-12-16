@@ -24,7 +24,7 @@ test('체험판 접수, 조회 권한, 자정 초기화', async () => {
   assert.equal(r.status,201)
   const {id}=await r.json()
   assert.equal((await call('/admin/forms/submissions/'+id)).status,200)
-  for(const key of ["metrics","service","how","reviews","news","press"]){
+  for(const key of ["metrics","service","how","reviews","news","press","pricing","prepare","faq"]){
     const url='/api/cms/v1/boards/'+key+'/posts'
     const list=await call(url)
     assert.equal(list.status,200,key)
