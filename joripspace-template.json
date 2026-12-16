@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
+  "template_id": "template_e8bcb61d6458d868e03c3d19",
   "slug": "moru-care",
   "name": "모루케어",
   "version": "1.0.0",
-  "description": "주방부터 욕실까지, 필요한 공간만 골라 맡기는 방문 청소 서비스입니다.",
+  "description": "공간별 서비스, 이용 방법과 요금, 자주 묻는 질문, 소식과 견적 문의를 갖춘 방문 서비스 업체 홈페이지 템플릿입니다.",
   "category": "business",
   "source_root": ".",
   "default_ref": "main",
