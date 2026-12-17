@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "slug": "moru-care",
-  "name": "모루케어",
-  "version": "1.0.0",
-  "description": "주방부터 욕실까지, 필요한 공간만 골라 맡기는 방문 청소 서비스입니다.",
+  "name": "조립홈클리닝",
+  "version": "1.0.1",
+  "description": "청소업체와 방문 서비스 업체를 위한 홈페이지 템플릿입니다. 공간별 청소 범위와 요금, 방문 절차를 안내하고 견적 문의를 받으세요.",
   "category": "business",
   "source_root": ".",
   "default_ref": "main",
