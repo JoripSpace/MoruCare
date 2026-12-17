@@ -1,7 +1,7 @@
 export const cmsConfig = {
   id: 'moru-care',
-  name: 'Moru care · JoripCMS',
-  adminTitle: 'Moru care · JoripCMS',
+  name: 'Jorip Clean · JoripCMS',
+  adminTitle: 'Jorip Clean · JoripCMS',
   adminDescription: '홈페이지 운영 및 콘텐츠 관리',
   adminBaseUrl: 'https://moru-care.joripspace.run/admin',
   emailDomain: 'moru-care.joripspace.run',
