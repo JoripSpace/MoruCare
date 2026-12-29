@@ -15,11 +15,14 @@ $('#menu').onclick=()=>menu(!$('#links').classList.contains('show'))
 $('#links').onclick=()=>menu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const api='/api/cms/v1/'
-async function load(key){
- const res=await fetch(api+(key==='consultation'?'forms/consultation':'boards/'+key+'/posts?pageSize=24'))
- if(!res.ok)throw Error(key)
+const first=JSON.parse($('#first-load')?.textContent||'{}')
+async function read(path){
+ if(Object.hasOwn(first,path))return first[path]
+ const res=await fetch(api+path)
+ if(!res.ok)throw Error(path)
  return (await res.json()).data
 }
+const load=key=>read(key==='consultation'?'forms/consultation':'boards/'+key+'/posts?pageSize=24')
 const media=k=>'/media/'+k.split('/').map(encodeURIComponent).join('/')
 function picture(item,fallback){
  if(!item.imageKey)return fallback||null
